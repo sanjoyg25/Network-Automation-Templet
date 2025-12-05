@@ -1,0 +1,12 @@
+    global:
+      scrape_interval: 15s # Scrape targets every 15 seconds
+      evaluation_interval: 15s # Evaluate rules every 15 seconds
+
+    scrape_configs:
+      - job_name: 'prometheus' # Monitor Prometheus itself
+        static_configs:
+          - targets: ['localhost:9090'] # Default Prometheus metrics endpoint
+
+      - job_name: 'node_exporter' # Example: Monitor a Node Exporter
+        static_configs:
+          - targets: ['your_node_exporter_ip:9100'] # Replace with actual IP and port
